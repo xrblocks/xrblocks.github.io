@@ -1164,7 +1164,7 @@ const mobileMenuBtn = document.querySelector('.mobile-more');
 const mobileMenuPanel = document.querySelector('.mobile-menu-panel');
 const mobileEnvBtns = document.querySelectorAll('.mobile-env-btn');
 
-const VALID_LANGS = new Set(['en', 'fr', 'es', 'de', 'it', 'ko']);
+const VALID_LANGS = new Set(['en', 'fr', 'es', 'de', 'it', 'ko', 'zh-Hans', 'zh-Hant']);
 const langCache = {
   en: {
     "title": "XR Blocks: Build XR without code",
