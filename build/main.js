@@ -1228,6 +1228,11 @@ const langCache = {
     "share": "Share",
     "share_blurb": "Build AI + XR experiences for Android XR and the web with #XRBlocks — the open-source WebXR framework powered by Three.js and Gemini. Explore demos and start building:",
     "share_copied_discord": "Share message copied — paste it in Discord!",
+    "discord_share_title": "Share on Discord",
+    "discord_share_hint": "Discord doesn't support pre-filled share links. Copy the message below and paste it into any Discord channel or DM.",
+    "discord_copied_status": "Copied to clipboard — ready to paste in Discord!",
+    "copy_message": "Copy Message",
+    "open_discord": "Open Discord",
     "privacy_and_terms": "Privacy & Terms",
     "all": "All"
   },
@@ -1293,6 +1298,11 @@ const langCache = {
     "share": "Partager",
     "share_blurb": "Créez des expériences IA + XR pour Android XR et le Web avec #XRBlocks, le framework WebXR open source propulsé par Three.js et Gemini. Découvrez les démos et commencez à créer :",
     "share_copied_discord": "Message copié — collez-le dans Discord !",
+    "discord_share_title": "Partager sur Discord",
+    "discord_share_hint": "Discord ne prend pas en charge les liens de partage pré-remplis. Copiez le message ci-dessous et collez-le dans un salon ou un message Discord.",
+    "discord_copied_status": "Copié dans le presse-papiers — prêt à coller dans Discord !",
+    "copy_message": "Copier le message",
+    "open_discord": "Ouvrir Discord",
     "privacy_and_terms": "Confidentialité et conditions",
     "all": "Tous"
   },
@@ -1358,6 +1368,11 @@ const langCache = {
     "share": "Compartir",
     "share_blurb": "Crea experiencias de IA + XR para Android XR y la web con #XRBlocks, el framework WebXR de código abierto impulsado por Three.js y Gemini. Explora demos y empieza a crear:",
     "share_copied_discord": "Mensaje copiado: ¡pégalo en Discord!",
+    "discord_share_title": "Compartir en Discord",
+    "discord_share_hint": "Discord no admite enlaces para compartir prerrellenados. Copia el mensaje de abajo y pégalo en cualquier canal o mensaje directo de Discord.",
+    "discord_copied_status": "Copiado al portapapeles: ¡listo para pegar en Discord!",
+    "copy_message": "Copiar mensaje",
+    "open_discord": "Abrir Discord",
     "privacy_and_terms": "Privacidad y condiciones",
     "all": "Todos"
   },
@@ -1423,6 +1438,11 @@ const langCache = {
     "share": "Teilen",
     "share_blurb": "Erstelle KI + XR-Erlebnisse für Android XR und das Web mit #XRBlocks – dem Open-Source-WebXR-Framework mit Three.js und Gemini. Demos entdecken und loslegen:",
     "share_copied_discord": "Nachricht kopiert – füge sie in Discord ein!",
+    "discord_share_title": "Auf Discord teilen",
+    "discord_share_hint": "Discord unterstützt keine vorausgefüllten Teilen-Links. Kopiere die Nachricht unten und füge sie in einen Discord-Kanal oder eine Direktnachricht ein.",
+    "discord_copied_status": "In die Zwischenablage kopiert – bereit zum Einfügen in Discord!",
+    "copy_message": "Nachricht kopieren",
+    "open_discord": "Discord öffnen",
     "privacy_and_terms": "Datenschutzerklärung & Nutzungsbedingungen",
     "all": "Alle"
   },
@@ -1488,6 +1508,11 @@ const langCache = {
     "share": "Condividi",
     "share_blurb": "Crea esperienze AI + XR per Android XR e il web con #XRBlocks, il framework WebXR open-source basato su Three.js e Gemini. Esplora le demo e inizia a creare:",
     "share_copied_discord": "Messaggio copiato: incollalo su Discord!",
+    "discord_share_title": "Condividi su Discord",
+    "discord_share_hint": "Discord non supporta i link di condivisione precompilati. Copia il messaggio qui sotto e incollalo in qualsiasi canale o messaggio diretto di Discord.",
+    "discord_copied_status": "Copiato negli appunti: pronto da incollare su Discord!",
+    "copy_message": "Copia messaggio",
+    "open_discord": "Apri Discord",
     "privacy_and_terms": "Privacy e termini",
     "all": "Tutti"
   },
@@ -1553,6 +1578,11 @@ const langCache = {
     "share": "공유",
     "share_blurb": "Three.js와 Gemini 기반의 오픈소스 WebXR 프레임워크 #XRBlocks로 Android XR과 웹용 AI + XR 경험을 만들어 보세요. 데모를 살펴보고 지금 시작해 보세요:",
     "share_copied_discord": "공유 메시지가 복사되었습니다. Discord에 붙여넣으세요!",
+    "discord_share_title": "Discord에 공유",
+    "discord_share_hint": "Discord는 미리 채워진 공유 링크를 지원하지 않습니다. 아래 메시지를 복사해 원하는 Discord 채널이나 DM에 붙여넣으세요.",
+    "discord_copied_status": "클립보드에 복사되었습니다 — Discord에 바로 붙여넣으세요!",
+    "copy_message": "메시지 복사",
+    "open_discord": "Discord 열기",
     "privacy_and_terms": "개인정보처리방침 및 약관",
     "all": "전체"
   }
@@ -1715,31 +1745,44 @@ function showShareToast(message) {
   }, 3200);
 }
 
-function copyTextToClipboard(text) {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).catch(() => {});
-    return;
+async function copyTextToClipboard(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (err) {
+      // Fall through to execCommand fallback
+    }
   }
   const textarea = document.createElement('textarea');
   textarea.value = text;
   textarea.setAttribute('readonly', '');
   textarea.style.position = 'fixed';
-  textarea.style.opacity = '0';
+  textarea.style.top = '0';
+  textarea.style.left = '-9999px';
   document.body.appendChild(textarea);
+  textarea.focus();
   textarea.select();
+  textarea.setSelectionRange(0, text.length);
+  let copied = false;
   try {
-    document.execCommand('copy');
+    copied = document.execCommand('copy');
   } catch (err) {
-    // Ignore clipboard fallback errors
+    copied = false;
   }
   document.body.removeChild(textarea);
+  return copied;
 }
 
 function updateShareLinks(strings) {
   const blurb = (strings && strings.share_blurb) || langCache.en.share_blurb;
   const xShareUrl = `https://x.com/intent/tweet?text=${encodeURIComponent(blurb)}&url=${encodeURIComponent(SHARE_SITE_URL)}`;
+  const linkedInShareUrl = `https://www.linkedin.com/feed/?shareActive=true&shareUrl=${encodeURIComponent(SHARE_SITE_URL)}&text=${encodeURIComponent(blurb)}`;
   document.querySelectorAll('a[data-share="X"]').forEach((link) => {
     link.setAttribute('href', xShareUrl);
+  });
+  document.querySelectorAll('a[data-share="LinkedIn"]').forEach((link) => {
+    link.setAttribute('href', linkedInShareUrl);
   });
 }
 
@@ -1752,7 +1795,7 @@ async function applyLanguage(lang, updateUrl = true) {
     if (!fetchedLangs.has(normalizedLang)) {
       fetchedLangs.add(normalizedLang);
       try {
-        const resp = await fetch(`lang/lang_${normalizedLang}.json?v=20261203`);
+        const resp = await fetch(`lang/lang_${normalizedLang}.json?v=20261203c`);
         if (resp.ok) {
           const remoteStrings = await resp.json();
           langCache[normalizedLang] = Object.assign(
@@ -1879,14 +1922,92 @@ if (langOptions.length > 0 && langDropdownPanel) {
   });
 }
 
-document.querySelectorAll('a[data-share="Discord"]').forEach((link) => {
-  link.addEventListener('click', () => {
-    const strings = langCache[currentLang] || langCache.en;
-    const blurb = strings.share_blurb || langCache.en.share_blurb;
-    copyTextToClipboard(`${blurb} ${SHARE_SITE_URL}`);
+const discordShareModal = document.getElementById('discord-share-modal');
+const discordShareTextarea = document.getElementById('discord-share-textarea');
+const discordCopyStatus = document.getElementById('discord-copy-status');
+const discordCloseBtn = discordShareModal && discordShareModal.querySelector('.discord-share-close');
+const discordCopyBtn = discordShareModal && discordShareModal.querySelector('.discord-copy-btn');
+const discordOpenBtn = discordShareModal && discordShareModal.querySelector('.discord-open-btn');
+
+function closeDiscordShareModal() {
+  if (!discordShareModal) return;
+  discordShareModal.classList.remove('active');
+  discordShareModal.setAttribute('aria-hidden', 'true');
+}
+
+async function openDiscordShareModal() {
+  const strings = langCache[currentLang] || langCache.en;
+  const blurb = strings.share_blurb || langCache.en.share_blurb;
+  const shareText = `${blurb} ${SHARE_SITE_URL}`;
+
+  if (!discordShareModal || !discordShareTextarea) {
+    await copyTextToClipboard(shareText);
     showShareToast(strings.share_copied_discord || langCache.en.share_copied_discord);
+    return;
+  }
+
+  discordShareTextarea.value = shareText;
+  discordShareModal.classList.add('active');
+  discordShareModal.setAttribute('aria-hidden', 'false');
+
+  const copied = await copyTextToClipboard(shareText);
+  if (discordCopyStatus) {
+    if (copied) {
+      discordCopyStatus.textContent = `✓ ${strings.discord_copied_status || langCache.en.discord_copied_status}`;
+      discordCopyStatus.classList.add('visible');
+    } else {
+      discordCopyStatus.textContent = '';
+      discordCopyStatus.classList.remove('visible');
+    }
+  }
+  discordShareTextarea.focus();
+  discordShareTextarea.select();
+}
+
+document.querySelectorAll('a[data-share="Discord"]').forEach((link) => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (shareDropdownPanel) shareDropdownPanel.classList.remove('active');
+    if (shareToggleBtn) shareToggleBtn.classList.remove('active');
+    if (mobileMenuBtn) mobileMenuBtn.classList.remove('active');
+    openDiscordShareModal();
   });
 });
+
+if (discordCloseBtn) {
+  discordCloseBtn.addEventListener('click', closeDiscordShareModal);
+}
+
+if (discordShareModal) {
+  discordShareModal.addEventListener('click', (e) => {
+    if (e.target === discordShareModal) {
+      closeDiscordShareModal();
+    }
+  });
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && discordShareModal && discordShareModal.classList.contains('active')) {
+    closeDiscordShareModal();
+  }
+});
+
+if (discordCopyBtn && discordShareTextarea) {
+  discordCopyBtn.addEventListener('click', async () => {
+    const strings = langCache[currentLang] || langCache.en;
+    const copied = await copyTextToClipboard(discordShareTextarea.value);
+    if (discordCopyStatus && copied) {
+      discordCopyStatus.textContent = `✓ ${strings.discord_copied_status || langCache.en.discord_copied_status}`;
+      discordCopyStatus.classList.add('visible');
+    }
+  });
+}
+
+if (discordOpenBtn && discordShareTextarea) {
+  discordOpenBtn.addEventListener('click', () => {
+    copyTextToClipboard(discordShareTextarea.value);
+  });
+}
 
 if (shareOptions.length > 0 && shareDropdownPanel) {
   shareOptions.forEach((opt) => {
