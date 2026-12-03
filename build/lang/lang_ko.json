@@ -107,6 +107,8 @@
   "cat_advanced": "고급",
   "language": "언어",
   "share": "공유",
+  "share_blurb": "Three.js와 Gemini 기반의 오픈소스 WebXR 프레임워크 #XRBlocks로 Android XR과 웹용 AI + XR 경험을 만들어 보세요. 데모를 살펴보고 지금 시작해 보세요:",
+  "share_copied_discord": "공유 메시지가 복사되었습니다. Discord에 붙여넣으세요!",
   "privacy_and_terms": "개인정보처리방침 및 약관",
   "admin_user_management": "사용자 역할 관리",
   "submissions_management": "XR Blocks 제출물",

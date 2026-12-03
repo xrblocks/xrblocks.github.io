@@ -1226,6 +1226,8 @@ const langCache = {
     "cat_advanced": "Advanced",
     "language": "Language",
     "share": "Share",
+    "share_blurb": "Build AI + XR experiences for Android XR and the web with #XRBlocks — the open-source WebXR framework powered by Three.js and Gemini. Explore demos and start building:",
+    "share_copied_discord": "Share message copied — paste it in Discord!",
     "privacy_and_terms": "Privacy & Terms",
     "all": "All"
   },
@@ -1289,6 +1291,8 @@ const langCache = {
     "cat_advanced": "Avancé",
     "language": "Langue",
     "share": "Partager",
+    "share_blurb": "Créez des expériences IA + XR pour Android XR et le Web avec #XRBlocks, le framework WebXR open source propulsé par Three.js et Gemini. Découvrez les démos et commencez à créer :",
+    "share_copied_discord": "Message copié — collez-le dans Discord !",
     "privacy_and_terms": "Confidentialité et conditions",
     "all": "Tous"
   },
@@ -1352,6 +1356,8 @@ const langCache = {
     "cat_advanced": "Avanzado",
     "language": "Idioma",
     "share": "Compartir",
+    "share_blurb": "Crea experiencias de IA + XR para Android XR y la web con #XRBlocks, el framework WebXR de código abierto impulsado por Three.js y Gemini. Explora demos y empieza a crear:",
+    "share_copied_discord": "Mensaje copiado: ¡pégalo en Discord!",
     "privacy_and_terms": "Privacidad y condiciones",
     "all": "Todos"
   },
@@ -1415,6 +1421,8 @@ const langCache = {
     "cat_advanced": "Erweitert",
     "language": "Sprache",
     "share": "Teilen",
+    "share_blurb": "Erstelle KI + XR-Erlebnisse für Android XR und das Web mit #XRBlocks – dem Open-Source-WebXR-Framework mit Three.js und Gemini. Demos entdecken und loslegen:",
+    "share_copied_discord": "Nachricht kopiert – füge sie in Discord ein!",
     "privacy_and_terms": "Datenschutzerklärung & Nutzungsbedingungen",
     "all": "Alle"
   },
@@ -1478,6 +1486,8 @@ const langCache = {
     "cat_advanced": "Avanzato",
     "language": "Lingua",
     "share": "Condividi",
+    "share_blurb": "Crea esperienze AI + XR per Android XR e il web con #XRBlocks, il framework WebXR open-source basato su Three.js e Gemini. Esplora le demo e inizia a creare:",
+    "share_copied_discord": "Messaggio copiato: incollalo su Discord!",
     "privacy_and_terms": "Privacy e termini",
     "all": "Tutti"
   },
@@ -1541,6 +1551,8 @@ const langCache = {
     "cat_advanced": "고급",
     "language": "언어",
     "share": "공유",
+    "share_blurb": "Three.js와 Gemini 기반의 오픈소스 WebXR 프레임워크 #XRBlocks로 Android XR과 웹용 AI + XR 경험을 만들어 보세요. 데모를 살펴보고 지금 시작해 보세요:",
+    "share_copied_discord": "공유 메시지가 복사되었습니다. Discord에 붙여넣으세요!",
     "privacy_and_terms": "개인정보처리방침 및 약관",
     "all": "전체"
   }
@@ -1686,15 +1698,61 @@ function rewrapFaqAnswers() {
   });
 }
 
+const SHARE_SITE_URL = 'https://xrblocks.github.io/';
+let currentLang = 'en';
+let shareToastTimer = null;
+
+function showShareToast(message) {
+  const toastEl = document.querySelector('.share-toast');
+  if (!toastEl || !message) return;
+  toastEl.textContent = message;
+  toastEl.classList.add('visible');
+  if (shareToastTimer) {
+    clearTimeout(shareToastTimer);
+  }
+  shareToastTimer = setTimeout(() => {
+    toastEl.classList.remove('visible');
+  }, 3200);
+}
+
+function copyTextToClipboard(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).catch(() => {});
+    return;
+  }
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+  textarea.select();
+  try {
+    document.execCommand('copy');
+  } catch (err) {
+    // Ignore clipboard fallback errors
+  }
+  document.body.removeChild(textarea);
+}
+
+function updateShareLinks(strings) {
+  const blurb = (strings && strings.share_blurb) || langCache.en.share_blurb;
+  const xShareUrl = `https://x.com/intent/tweet?text=${encodeURIComponent(blurb)}&url=${encodeURIComponent(SHARE_SITE_URL)}`;
+  document.querySelectorAll('a[data-share="X"]').forEach((link) => {
+    link.setAttribute('href', xShareUrl);
+  });
+}
+
 const fetchedLangs = new Set();
 
 async function applyLanguage(lang, updateUrl = true) {
   const normalizedLang = VALID_LANGS.has(lang) ? lang : 'en';
+  currentLang = normalizedLang;
   try {
     if (!fetchedLangs.has(normalizedLang)) {
       fetchedLangs.add(normalizedLang);
       try {
-        const resp = await fetch(`lang/lang_${normalizedLang}.json?v=20261125`);
+        const resp = await fetch(`lang/lang_${normalizedLang}.json?v=20261203`);
         if (resp.ok) {
           const remoteStrings = await resp.json();
           langCache[normalizedLang] = Object.assign(
@@ -1755,6 +1813,7 @@ async function applyLanguage(lang, updateUrl = true) {
 
     linkifyFaqAnswers();
     rewrapFaqAnswers();
+    updateShareLinks(strings);
 
     if (updateUrl) {
       const url = new URL(window.location.href);
@@ -1819,6 +1878,15 @@ if (langOptions.length > 0 && langDropdownPanel) {
     });
   });
 }
+
+document.querySelectorAll('a[data-share="Discord"]').forEach((link) => {
+  link.addEventListener('click', () => {
+    const strings = langCache[currentLang] || langCache.en;
+    const blurb = strings.share_blurb || langCache.en.share_blurb;
+    copyTextToClipboard(`${blurb} ${SHARE_SITE_URL}`);
+    showShareToast(strings.share_copied_discord || langCache.en.share_copied_discord);
+  });
+});
 
 if (shareOptions.length > 0 && shareDropdownPanel) {
   shareOptions.forEach((opt) => {
