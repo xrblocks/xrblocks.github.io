@@ -93,7 +93,7 @@ All outbound links open in a new tab (`target="_blank" rel="noopener noreferrer"
 | **Header / Mobile Menu** | `Docs` | `https://xrblocks.github.io/docs/` | Live |
 | **Header / Mobile Menu** | `GitHub` | `https://github.com/google/xrblocks` | Live |
 | **Header Dropdown** | `Language` (`English`, `Français`, etc.) | UI state selector in `main.js` | Wire `data-lang` selection in `.lang-option` to i18n routing/localization if multi-locale support is required. |
-| **Header Dropdown** | `Share` (`Discord`, `X`, `LinkedIn`) | `https://discord.com/app` (copies share blurb + URL), `https://x.com/intent/tweet?...`, `https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fxrblocks.github.io%2F` | Live share intents & clipboard copy |
+| **Header Dropdown** | `Share` (`Discord`, `X`, `LinkedIn`) | Discord copy-and-share modal (`https://discord.com/channels/@me`), `https://x.com/intent/tweet?...`, `https://www.linkedin.com/feed/?shareActive=true&text=...` | Pre-filled XR Blocks marketing blurb & URL across all 3 channels |
 | **Hero CTA (Primary)** | `Build in AI Studio` | `https://aistudio-preprod.corp.google.com/app/apps` | **IMPORTANT:** Currently points to internal `aistudio-preprod.corp.google.com`. Update to public production AI Studio URL prior to public launch. |
 | **Hero CTA (Secondary)** | `Read Guided Tutorial` | `https://aistudio.google.com/learn/xr-blocks-in-ai-studio` | Live |
 | **Carousel Card 1** | `Create XR Now` (XR Blocks Gem) | `https://xrblocks.github.io/gem/` | Live |
@@ -104,8 +104,8 @@ All outbound links open in a new tab (`target="_blank" rel="noopener noreferrer"
 | **Carousel Section CTA** | `View on GitHub` | `https://github.com/google/xrblocks` | Live |
 | **Video Section** | Presentation Video | `https://www.youtube.com/watch?v=ZzmWNUtVHB8` | Embedded on click |
 | **Newsletter CTA** | `Sign up for the newsletter` | `https://forms.gle/kvPCrnfsxFTspATT6` | Live Google Form |
-| **Footer Social** | `LinkedIn` | `https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fxrblocks.github.io%2F` | Live share intent |
-| **Footer Social** | `Discord` | `https://discord.com/app` | Copies XR Blocks share blurb + URL to clipboard and opens Discord |
+| **Footer Social** | `LinkedIn` | `https://www.linkedin.com/feed/?shareActive=true&text=...` | Opens LinkedIn post composer pre-filled with XR Blocks marketing blurb & URL |
+| **Footer Social** | `Discord` | Discord copy-and-share modal (`https://discord.com/channels/@me`) | Pre-populates editable share blurb + URL, copies to clipboard, and links to Discord |
 | **Footer Social** | `X` | `https://x.com/intent/tweet?text=...&url=https%3A%2F%2Fxrblocks.github.io%2F` | Live share intent with XR Blocks marketing blurb |
 | **Footer Legal** | `Privacy & Terms` | `https://policies.google.com/` | Live |
 
