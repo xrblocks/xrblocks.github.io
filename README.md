@@ -58,12 +58,9 @@ xrblocks_landing/
     ├── more.svg                        # Mobile header menu trigger icon (⋮)
     ├── team_dashboard.svg              # Mobile menu Templates icon
     ├── experiment.svg                  # Mobile menu Demos icon
-    ├── discord.svg                     # Header share menu Discord icon
-    ├── x.svg                           # Header share menu X icon
-    ├── instagram.svg                   # Header share menu Instagram icon
-    ├── linkedin.svg                    # Footer LinkedIn share icon
-    ├── facebook.svg                    # Footer Facebook share icon
-    └── twitter.svg                     # Footer X/Twitter share icon
+    ├── discord.svg                     # Header & footer Discord share icon
+    ├── x.svg                           # Header & footer X share icon
+    └── linkedin.svg                    # Header & footer LinkedIn share icon
 ```
 
 > **Note on Unused/Legacy Reference Files:** Any additional `.jpg`, `.png`, older `.glb` (`AR-Scene-Uncompressed-v61..63.glb`), or reference `.mp4` (`MouseInteractivity.mp4`, `Scroll-Example.mp4`) files in `Designs/`, as well as `main.js`, were used during earlier design iterations and have been excluded from the clean production zip (or can be safely omitted from production builds).
@@ -96,7 +93,7 @@ All outbound links open in a new tab (`target="_blank" rel="noopener noreferrer"
 | **Header / Mobile Menu** | `Docs` | `https://xrblocks.github.io/docs/` | Live |
 | **Header / Mobile Menu** | `GitHub` | `https://github.com/google/xrblocks` | Live |
 | **Header Dropdown** | `Language` (`English`, `Français`, etc.) | UI state selector in `main.js` | Wire `data-lang` selection in `.lang-option` to i18n routing/localization if multi-locale support is required. |
-| **Header Dropdown** | `Share` (`Discord`, `X`, `Instagram`) | `https://discord.com`, `https://x.com`, `https://instagram.com` | Update to specific community/social URLs if desired. |
+| **Header Dropdown** | `Share` (`Discord`, `X`, `LinkedIn`) | `https://discord.com/app` (copies share blurb + URL), `https://x.com/intent/tweet?...`, `https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fxrblocks.github.io%2F` | Live share intents & clipboard copy |
 | **Hero CTA (Primary)** | `Build in AI Studio` | `https://aistudio-preprod.corp.google.com/app/apps` | **IMPORTANT:** Currently points to internal `aistudio-preprod.corp.google.com`. Update to public production AI Studio URL prior to public launch. |
 | **Hero CTA (Secondary)** | `Read Guided Tutorial` | `https://aistudio.google.com/learn/xr-blocks-in-ai-studio` | Live |
 | **Carousel Card 1** | `Create XR Now` (XR Blocks Gem) | `https://xrblocks.github.io/gem/` | Live |
@@ -107,9 +104,9 @@ All outbound links open in a new tab (`target="_blank" rel="noopener noreferrer"
 | **Carousel Section CTA** | `View on GitHub` | `https://github.com/google/xrblocks` | Live |
 | **Video Section** | Presentation Video | `https://www.youtube.com/watch?v=ZzmWNUtVHB8` | Embedded on click |
 | **Newsletter CTA** | `Sign up for the newsletter` | `https://forms.gle/kvPCrnfsxFTspATT6` | Live Google Form |
-| **Footer Social** | `LinkedIn` | `https://www.linkedin.com/sharing/share-offsite/?url=https://xrblocks.github.io` | Live share intent |
-| **Footer Social** | `Facebook` | `https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fxrblocks.github.io%2F&src=sdkpreparse` | Live share intent |
-| **Footer Social** | `Twitter (X)` | `https://twitter.com/intent/tweet?text=...&url=https%3A%2F%2Fxrblocks.github.io` | Live share intent |
+| **Footer Social** | `LinkedIn` | `https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fxrblocks.github.io%2F` | Live share intent |
+| **Footer Social** | `Discord` | `https://discord.com/app` | Copies XR Blocks share blurb + URL to clipboard and opens Discord |
+| **Footer Social** | `X` | `https://x.com/intent/tweet?text=...&url=https%3A%2F%2Fxrblocks.github.io%2F` | Live share intent with XR Blocks marketing blurb |
 | **Footer Legal** | `Privacy & Terms` | `https://policies.google.com/` | Live |
 
 ---

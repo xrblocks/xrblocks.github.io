@@ -107,6 +107,8 @@
   "cat_advanced": "Erweitert",
   "language": "Sprache",
   "share": "Teilen",
+  "share_blurb": "Erstelle KI + XR-Erlebnisse für Android XR und das Web mit #XRBlocks – dem Open-Source-WebXR-Framework mit Three.js und Gemini. Demos entdecken und loslegen:",
+  "share_copied_discord": "Nachricht kopiert – füge sie in Discord ein!",
   "privacy_and_terms": "Datenschutzerklärung & Nutzungsbedingungen",
   "admin_user_management": "Benutzerrollen-Verwaltung",
   "submissions_management": "XR Blocks Einreichungen",

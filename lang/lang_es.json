@@ -107,6 +107,8 @@
   "cat_advanced": "Avanzado",
   "language": "Idioma",
   "share": "Compartir",
+  "share_blurb": "Crea experiencias de IA + XR para Android XR y la web con #XRBlocks, el framework WebXR de código abierto impulsado por Three.js y Gemini. Explora demos y empieza a crear:",
+  "share_copied_discord": "Mensaje copiado: ¡pégalo en Discord!",
   "privacy_and_terms": "Privacidad y condiciones",
   "admin_user_management": "Gestión de Roles de Usuario",
   "submissions_management": "Envíos de XR Blocks",
