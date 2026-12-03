@@ -1,21 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" prefix="og: https://ogp.me/ns#">
 <head>
   <meta charset="utf-8">
   <title>XR Blocks: Build XR without code</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <meta name="description" content="Build AI + XR experiences for Android XR and the web with XR Blocks — the open-source WebXR framework powered by Three.js and Gemini.">
+  <meta name="author" content="Google XR Blocks">
+  <link rel="canonical" href="https://xrblocks.github.io/">
   <link rel="icon" type="image/png" href="icons/favicon-96x96.png" sizes="96x96">
   <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
   <link rel="shortcut icon" href="icons/favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="XR Blocks">
   <meta property="og:url" content="https://xrblocks.github.io/">
   <meta property="og:title" content="XR Blocks: Build XR without code">
   <meta property="og:description" content="Build AI + XR experiences for Android XR and the web with XR Blocks — the open-source WebXR framework powered by Three.js and Gemini.">
-  <meta property="og:image" content="https://xrblocks.github.io/images/xrblockssocial.png">
+  <meta name="image" property="og:image" content="https://xrblocks.github.io/images/xrblockssocial.png">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1920">
   <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="XR Blocks: Accelerating AI + XR Innovation">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://xrblocks.github.io/">
   <meta name="twitter:title" content="XR Blocks: Build XR without code">
@@ -343,6 +348,187 @@
     .share-toast.visible {
       opacity: 1;
       transform: translate(-50%, 0);
+    }
+
+    /* Discord Share Modal */
+    .discord-share-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 20, 32, 0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 250;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .discord-share-modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .discord-share-modal {
+      width: 100%;
+      max-width: 520px;
+      background: #f0f2ff;
+      border-radius: 32px;
+      padding: 28px;
+      box-shadow: 0px 16px 48px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      color: #000000;
+      transform: translateY(12px) scale(0.98);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .discord-share-modal-backdrop.active .discord-share-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .discord-share-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .discord-share-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .discord-share-title-group img {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    .discord-share-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.4px;
+      margin: 0;
+    }
+
+    .discord-share-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .discord-share-close:hover {
+      background: rgba(0, 0, 0, 0.12);
+    }
+
+    .discord-share-close img {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .discord-share-hint {
+      font-family: 'Google Sans Text', 'Google Sans', var(--font-primary);
+      font-size: 14px;
+      line-height: 1.5;
+      color: rgba(0, 0, 0, 0.65);
+      margin: 0;
+    }
+
+    .discord-share-textarea {
+      width: 100%;
+      min-height: 108px;
+      resize: vertical;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      border-radius: 20px;
+      background: #ffffff;
+      padding: 14px 16px;
+      font-family: 'Google Sans Text', 'Google Sans', var(--font-primary);
+      font-size: 15px;
+      line-height: 1.45;
+      color: #000000;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    .discord-share-textarea:focus {
+      border-color: #4280f4;
+    }
+
+    .discord-copy-status {
+      min-height: 20px;
+      font-family: 'Google Sans Text', 'Google Sans', var(--font-primary);
+      font-size: 13px;
+      font-weight: 500;
+      color: #137333;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .discord-copy-status.visible {
+      opacity: 1;
+    }
+
+    .discord-share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .discord-action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 24px;
+      border-radius: 60px;
+      border: none;
+      font-family: 'Google Sans Text', 'Google Sans', var(--font-primary);
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+    }
+
+    .discord-action-btn:hover {
+      transform: scale(1.02);
+    }
+
+    .discord-copy-btn {
+      background: #000000;
+      color: #e3e6fc;
+    }
+
+    .discord-copy-btn:hover {
+      background: #1a1a1a;
+    }
+
+    .discord-open-btn {
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .discord-open-btn:hover {
+      background: #e3e6fc;
     }
 
     /* Sections Container */
@@ -2222,7 +2408,7 @@
 
     <!-- Share Dropdown Panel -->
     <div class="share-dropdown-panel">
-      <a href="https://discord.com/app" target="_blank" rel="noopener noreferrer" class="share-option" data-share="Discord">
+      <a href="https://discord.com/channels/@me" target="_blank" rel="noopener noreferrer" class="share-option" data-share="Discord">
         <span class="share-option-icon"><img src="Designs/discord.svg" alt="Discord"></span>
         <span>Discord</span>
       </a>
@@ -2230,7 +2416,7 @@
         <span class="share-option-icon"><img src="Designs/x.svg" alt="X"></span>
         <span>X</span>
       </a>
-      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fxrblocks.github.io%2F" target="_blank" rel="noopener noreferrer" class="share-option" data-share="LinkedIn">
+      <a href="https://www.linkedin.com/feed/?shareActive=true&amp;shareUrl=https%3A%2F%2Fxrblocks.github.io%2F&amp;text=Build%20AI%20%2B%20XR%20experiences%20for%20Android%20XR%20and%20the%20web%20with%20%23XRBlocks%20%E2%80%94%20the%20open-source%20WebXR%20framework%20powered%20by%20Three.js%20and%20Gemini.%20Explore%20demos%20and%20start%20building%3A" target="_blank" rel="noopener noreferrer" class="share-option" data-share="LinkedIn">
         <span class="share-option-icon"><img src="Designs/linkedin.svg" alt="LinkedIn"></span>
         <span>LinkedIn</span>
       </a>
@@ -2494,10 +2680,10 @@
           <img class="google-logo" src="Designs/Google.svg" alt="Google">
         </div>
         <div class="footer-center">
-          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fxrblocks.github.io%2F" target="_blank" rel="noopener noreferrer" class="social-icon" data-share="LinkedIn" aria-label="Share on LinkedIn">
+          <a href="https://www.linkedin.com/feed/?shareActive=true&amp;shareUrl=https%3A%2F%2Fxrblocks.github.io%2F&amp;text=Build%20AI%20%2B%20XR%20experiences%20for%20Android%20XR%20and%20the%20web%20with%20%23XRBlocks%20%E2%80%94%20the%20open-source%20WebXR%20framework%20powered%20by%20Three.js%20and%20Gemini.%20Explore%20demos%20and%20start%20building%3A" target="_blank" rel="noopener noreferrer" class="social-icon" data-share="LinkedIn" aria-label="Share on LinkedIn">
             <img src="Designs/linkedin.svg" alt="LinkedIn">
           </a>
-          <a href="https://discord.com/app" target="_blank" rel="noopener noreferrer" class="social-icon" data-share="Discord" aria-label="Share on Discord">
+          <a href="https://discord.com/channels/@me" target="_blank" rel="noopener noreferrer" class="social-icon" data-share="Discord" aria-label="Share on Discord">
             <img src="Designs/discord.svg" alt="Discord">
           </a>
           <a href="https://x.com/intent/tweet?text=Build%20AI%20%2B%20XR%20experiences%20for%20Android%20XR%20and%20the%20web%20with%20%23XRBlocks%20%E2%80%94%20the%20open-source%20WebXR%20framework%20powered%20by%20Three.js%20and%20Gemini.%20Explore%20demos%20and%20start%20building%3A&amp;url=https%3A%2F%2Fxrblocks.github.io%2F" target="_blank" rel="noopener noreferrer" class="social-icon" data-share="X" aria-label="Share on X">
@@ -2686,8 +2872,30 @@
   <!-- Share Copy Feedback Toast -->
   <div class="share-toast" role="status" aria-live="polite"></div>
 
+  <!-- Discord Share Modal -->
+  <div class="discord-share-modal-backdrop" id="discord-share-modal" role="dialog" aria-modal="true" aria-labelledby="discord-share-title" aria-hidden="true">
+    <div class="discord-share-modal">
+      <div class="discord-share-header">
+        <div class="discord-share-title-group">
+          <img src="Designs/discord.svg" alt="Discord">
+          <h3 class="discord-share-title" id="discord-share-title" data-i18n="discord_share_title">Share on Discord</h3>
+        </div>
+        <button type="button" class="discord-share-close" aria-label="Close">
+          <img src="Designs/close_small.svg" alt="Close">
+        </button>
+      </div>
+      <p class="discord-share-hint" data-i18n="discord_share_hint">Discord doesn't support pre-filled share links. Copy the message below and paste it into any Discord channel or DM.</p>
+      <textarea class="discord-share-textarea" id="discord-share-textarea" rows="4" aria-label="Discord share message"></textarea>
+      <div class="discord-copy-status" id="discord-copy-status" role="status" aria-live="polite"></div>
+      <div class="discord-share-actions">
+        <a href="https://discord.com/channels/@me" target="_blank" rel="noopener noreferrer" class="discord-action-btn discord-open-btn" data-i18n="open_discord">Open Discord</a>
+        <button type="button" class="discord-action-btn discord-copy-btn" data-i18n="copy_message">Copy Message</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Script for Three.js 3D Background and Scroll/Mouse Interactivity -->
-  <script type="module" src="main.js?v=20261203c"></script>
+  <script type="module" src="main.js?v=20261203e"></script>
 
 </body>
 </html>
