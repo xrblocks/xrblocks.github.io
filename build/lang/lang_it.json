@@ -107,6 +107,8 @@
   "cat_advanced": "Avanzato",
   "language": "Lingua",
   "share": "Condividi",
+  "share_blurb": "Crea esperienze AI + XR per Android XR e il web con #XRBlocks, il framework WebXR open-source basato su Three.js e Gemini. Esplora le demo e inizia a creare:",
+  "share_copied_discord": "Messaggio copiato: incollalo su Discord!",
   "privacy_and_terms": "Privacy e termini",
   "admin_user_management": "Gestione Ruoli Utente",
   "submissions_management": "Invii XR Blocks",

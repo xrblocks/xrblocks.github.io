@@ -4,6 +4,23 @@
   <meta charset="utf-8">
   <title>XR Blocks: Build XR without code</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="description" content="Build AI + XR experiences for Android XR and the web with XR Blocks — the open-source WebXR framework powered by Three.js and Gemini.">
+  <link rel="icon" type="image/png" href="icons/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+  <link rel="shortcut icon" href="icons/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://xrblocks.github.io/">
+  <meta property="og:title" content="XR Blocks: Build XR without code">
+  <meta property="og:description" content="Build AI + XR experiences for Android XR and the web with XR Blocks — the open-source WebXR framework powered by Three.js and Gemini.">
+  <meta property="og:image" content="https://xrblocks.github.io/images/xrblockssocial.png">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://xrblocks.github.io/">
+  <meta name="twitter:title" content="XR Blocks: Build XR without code">
+  <meta name="twitter:description" content="Build AI + XR experiences for Android XR and the web with XR Blocks — the open-source WebXR framework powered by Three.js and Gemini.">
+  <meta name="twitter:image" content="https://xrblocks.github.io/images/xrblockssocial.png">
   
   <!-- Modern Premium Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -298,6 +315,34 @@
       width: 24px;
       height: 24px;
       display: block;
+    }
+
+    .share-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 32px;
+      transform: translate(-50%, 16px);
+      background: #000000;
+      color: #f0f2ff;
+      font-family: 'Google Sans Text', 'Google Sans', var(--font-primary);
+      font-size: 14px;
+      font-weight: 400;
+      padding: 12px 24px;
+      border-radius: 60px;
+      box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.25);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .share-toast.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
     }
 
     /* Sections Container */
@@ -2169,17 +2214,17 @@
 
     <!-- Share Dropdown Panel -->
     <div class="share-dropdown-panel">
-      <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="share-option" data-share="Discord">
+      <a href="https://discord.com/app" target="_blank" rel="noopener noreferrer" class="share-option" data-share="Discord">
         <span class="share-option-icon"><img src="Designs/discord.svg" alt="Discord"></span>
         <span>Discord</span>
       </a>
-      <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="share-option" data-share="X">
+      <a href="https://x.com/intent/tweet?text=Build%20AI%20%2B%20XR%20experiences%20for%20Android%20XR%20and%20the%20web%20with%20%23XRBlocks%20%E2%80%94%20the%20open-source%20WebXR%20framework%20powered%20by%20Three.js%20and%20Gemini.%20Explore%20demos%20and%20start%20building%3A&amp;url=https%3A%2F%2Fxrblocks.github.io%2F" target="_blank" rel="noopener noreferrer" class="share-option" data-share="X">
         <span class="share-option-icon"><img src="Designs/x.svg" alt="X"></span>
         <span>X</span>
       </a>
-      <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="share-option" data-share="Instagram">
-        <span class="share-option-icon"><img src="Designs/instagram.svg" alt="Instagram"></span>
-        <span>Instagram</span>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fxrblocks.github.io%2F" target="_blank" rel="noopener noreferrer" class="share-option" data-share="LinkedIn">
+        <span class="share-option-icon"><img src="Designs/linkedin.svg" alt="LinkedIn"></span>
+        <span>LinkedIn</span>
       </a>
     </div>
 
@@ -2441,14 +2486,14 @@
           <img class="google-logo" src="Designs/Google.svg" alt="Google">
         </div>
         <div class="footer-center">
-          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://xrblocks.github.io" target="_blank" rel="noopener noreferrer" class="social-icon">
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fxrblocks.github.io%2F" target="_blank" rel="noopener noreferrer" class="social-icon" data-share="LinkedIn" aria-label="Share on LinkedIn">
             <img src="Designs/linkedin.svg" alt="LinkedIn">
           </a>
-          <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fxrblocks.github.io%2F&amp;src=sdkpreparse" target="_blank" rel="noopener noreferrer" class="social-icon">
-            <img src="Designs/facebook.svg" alt="Facebook">
+          <a href="https://discord.com/app" target="_blank" rel="noopener noreferrer" class="social-icon" data-share="Discord" aria-label="Share on Discord">
+            <img src="Designs/discord.svg" alt="Discord">
           </a>
-          <a href="https://twitter.com/intent/tweet?text=Drag%20and%20drop%20off-the-shelf%20ML%20components%20with%20%23VisualBlocks.%20A%20fast,%20easy%20way%20to%20prototype%20ML%20pipelines%20%E2%80%93%20no%20expertise%20or%20coding%20required.%20Try%20it%20yourself:&amp;url=https%3A%2F%2Fxrblocks.github.io" target="_blank" rel="noopener noreferrer" class="social-icon">
-            <img src="Designs/twitter.svg" alt="Twitter">
+          <a href="https://x.com/intent/tweet?text=Build%20AI%20%2B%20XR%20experiences%20for%20Android%20XR%20and%20the%20web%20with%20%23XRBlocks%20%E2%80%94%20the%20open-source%20WebXR%20framework%20powered%20by%20Three.js%20and%20Gemini.%20Explore%20demos%20and%20start%20building%3A&amp;url=https%3A%2F%2Fxrblocks.github.io%2F" target="_blank" rel="noopener noreferrer" class="social-icon" data-share="X" aria-label="Share on X">
+            <img src="Designs/x.svg" alt="X">
           </a>
         </div>
         <div class="footer-right">
@@ -2630,8 +2675,11 @@
     <img src="Designs/downarrow.svg" alt="Down Arrow">
   </div>
 
+  <!-- Share Copy Feedback Toast -->
+  <div class="share-toast" role="status" aria-live="polite"></div>
+
   <!-- Script for Three.js 3D Background and Scroll/Mouse Interactivity -->
-  <script type="module" src="main.js?v=20261125"></script>
+  <script type="module" src="main.js?v=20261203b"></script>
 
 </body>
 </html>
