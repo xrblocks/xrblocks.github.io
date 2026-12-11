@@ -4,7 +4,7 @@ import * as xb from "xrblocks";
 const PANEL_WIDTH = 1.2;
 const PANEL_HEIGHT = .6;
 const PANEL_POS_X = 0;
-const PANEL_POS_Y = 2.2;
+const PANEL_POS_Y = .7;
 const PANEL_POS_Z = -1;
 const PANEL_ROT_X = Math.PI / 8;
 const IMAGE_SIZE = 280;
@@ -55,7 +55,11 @@ var AnimalSlider = class AnimalSlider {
 		controls.add(this.prevBtn, this.animalImage, this.nextBtn);
 		this.panel.add(this.animalName, controls);
 		this.sliderMesh = this.createPaletteHitbox();
-		scene.add(this.panel, this.sliderMesh);
+		const root = new THREE.Group();
+		root.position.set(PANEL_POS_X, PANEL_POS_Y, PANEL_POS_Z);
+		root.rotation.x = PANEL_ROT_X;
+		root.add(this.panel, this.sliderMesh, new xb.PlaceInFront());
+		scene.add(root);
 	}
 	/** Creates the base spatial panel for the slider. */
 	static createPanel() {
@@ -64,8 +68,6 @@ var AnimalSlider = class AnimalSlider {
 			height: PANEL_HEIGHT
 		} });
 		panel.name = "Animal picker";
-		panel.position.set(PANEL_POS_X, PANEL_POS_Y, PANEL_POS_Z);
-		panel.rotation.x = PANEL_ROT_X;
 		return panel;
 	}
 	createSlideButton(icon, ariaLabel, direction) {
@@ -89,9 +91,7 @@ var AnimalSlider = class AnimalSlider {
 			side: THREE.DoubleSide
 		}));
 		mesh.name = "Animal palette drag surface";
-		mesh.position.copy(this.panel.position);
-		mesh.quaternion.copy(this.panel.quaternion);
-		mesh.translateZ(Z_OFFSET);
+		mesh.position.set(0, 0, Z_OFFSET);
 		mesh.userData = {
 			isPaletteItem: true,
 			animalIndex: this.currentIndex

@@ -125,7 +125,6 @@ var XRCircleToSearchScript = class extends xb.Script {
 	* and the floating telemetry pill (`xb.UICard`) that appears above segmented masks.
 	*/
 	createSpatialHudCard() {
-		const userHeight = xb.user?.height || 1.6;
 		this.hudStatusText = new xb.UIText({
 			text: "Pinch & draw a circle with hand reticle (30cm quad)",
 			style: { fontSize: 14 }
@@ -234,8 +233,9 @@ var XRCircleToSearchScript = class extends xb.Script {
 				})
 			]
 		});
-		card.position.set(-.92, userHeight - .05, -1.55);
+		card.position.set(-.92, -.05, -1.55);
 		card.rotation.y = .38;
+		card.add(new xb.PlaceInFront());
 		this.add(card);
 		this.hudCard = card;
 		this.telemetryBadgeText = new xb.UIText({

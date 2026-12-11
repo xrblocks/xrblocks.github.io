@@ -2,7 +2,7 @@ import * as xb from "xrblocks";
 //#region demos/animalattack/weapon_tool_ui.ts
 const PANEL_WIDTH = .82;
 const PANEL_HEIGHT = .22;
-const PANEL_POS_Y = .5;
+const PANEL_POS_Y = -1;
 const PANEL_POS_Z = -1.1;
 const PANEL_ROT_X = -Math.PI / 8;
 /** Manages the spatial controls for weapon and animal-rain modes. */
@@ -24,6 +24,7 @@ var WeaponToolUI = class {
 		this.card.name = "Animal Attack controls";
 		this.card.position.set(0, PANEL_POS_Y, PANEL_POS_Z);
 		this.card.rotation.x = PANEL_ROT_X;
+		this.card.add(new xb.PlaceInFront());
 		this.weaponBtn = new xb.UIButton({
 			label: "Weapons: on",
 			icon: "casino",

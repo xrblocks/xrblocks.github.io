@@ -74,8 +74,9 @@ var NetSample = class extends xb.Script {
 				}
 			})]
 		}));
-		panel.position.set(.8, 1.9, -1.5);
+		panel.position.set(.8, .4, -1.5);
 		panel.rotation.y = -Math.PI / 8;
+		panel.add(new xb.PlaceInFront());
 		this.add(panel);
 	}
 	static run(ctor) {
