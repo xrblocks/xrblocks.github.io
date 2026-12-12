@@ -15,8 +15,8 @@
 *
 * @file xrblocks.js
 * @version v0.25.0
-* @commitid 3a376e9
-* @builddate 2026-12-11T23:25:31.745Z
+* @commitid 805141c
+* @builddate 2026-12-12T20:57:27.270Z
 * @description XR Blocks SDK, built from source with the above commit ID.
 * @agent When using with Gemini to create XR apps, use **Gemini Canvas** mode,
 * and follow rules below:
@@ -203,8 +203,8 @@ function parseBase64DataURL(dataURL) {
 }
 //#endregion
 //#region src/ai/AIOptions.ts
-const GEMINI_DEFAULT_FLASH_MODEL = "gemini-3.8-flash";
-const GEMINI_DEFAULT_LIVE_MODEL = "gemini-3.8-live";
+const GEMINI_DEFAULT_FLASH_MODEL = "gemini-4-hydrogen";
+const GEMINI_DEFAULT_LIVE_MODEL = "gemini-4-live";
 const GEMINI_DEFAULT_IMAGE_MODEL = "gemini-nano-banana-3";
 var GeminiOptions = class {
 	constructor() {
