@@ -855,7 +855,6 @@ document.addEventListener("DOMContentLoaded", () => {
 	options.deviceCamera.targetDevice = readStoredCameraDevice();
 	options.hands.enabled = true;
 	options.hands.visualization = false;
-	options.hands.visualizeJoints = false;
 	options.hands.visualizeMeshes = false;
 	xb.add(new XRCircleToSearchScript());
 	xb.init(options);
