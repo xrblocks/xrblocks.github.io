@@ -15,8 +15,8 @@
 *
 * @file xrblocks.js
 * @version v0.26.0
-* @commitid 7e916ef
-* @builddate 2026-12-25T18:25:22.976Z
+* @commitid 3da9096
+* @builddate 2026-12-29T14:43:11.642Z
 * @description XR Blocks SDK, built from source with the above commit ID.
 * @agent When using with Gemini to create XR apps, use **Gemini Canvas** mode,
 * and follow rules below:
